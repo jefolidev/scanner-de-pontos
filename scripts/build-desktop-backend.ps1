@@ -2,6 +2,7 @@ $ErrorActionPreference = 'Stop'
 
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $backendDir = Join-Path $repoRoot 'backend'
+$readerDir = Join-Path $repoRoot 'scanner_core'
 $frontendDir = Join-Path $repoRoot 'frontend'
 $venvPython = Join-Path $backendDir '.venv\Scripts\python.exe'
 $pythonCommand = Get-Command python -ErrorAction SilentlyContinue
@@ -29,16 +30,19 @@ $sidecarPath = Join-Path $binaryDir "scitus-backend-$targetTriple.exe"
     --workpath $workDir `
     --specpath $workDir `
     --paths $backendDir `
-    --collect-all cv2 `
+    --paths $readerDir `
+    --hidden-import app.main `
     --collect-all uvicorn `
-    --collect-all fastapi `
-    --collect-all starlette `
     --hidden-import multipart `
     (Join-Path $backendDir 'desktop_entry.py')
 
 if ($LASTEXITCODE -ne 0) {
     throw 'PyInstaller não conseguiu montar o backend local.'
 }
+
+# The reader processes still images and PDFs; OpenCV's video codecs are unused.
+Get-ChildItem -LiteralPath $outputDir -Filter 'opencv_videoio_ffmpeg*.dll' -File -Recurse |
+    Remove-Item -Force
 
 New-Item -ItemType Directory -Force -Path $binaryDir | Out-Null
 Copy-Item -LiteralPath (Join-Path $outputDir 'scitus-backend.exe') -Destination $sidecarPath -Force
