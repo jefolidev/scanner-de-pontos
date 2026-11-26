@@ -1,0 +1,11 @@
+/.venv/
+backend/.venv/
+backend/saved-blank-templates/
+frontend/node_modules/
+frontend/dist/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
