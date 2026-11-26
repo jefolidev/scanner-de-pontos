@@ -24,7 +24,7 @@ No primeiro, inicie o backend:
 Set-Location .\backend
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 # O leitor em scanner_core/ é usado por padrão. SCITUS_READER_ROOT é opcional.
 # Opcional: $env:SCITUS_TEMPLATE_DIR = 'D:\Scitus\modelos-em-branco'
 python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000 --no-access-log
@@ -64,6 +64,8 @@ npm run desktop:dev
 ```
 
 Para gerar o instalador Windows, use `npm run desktop:build`. O script empacota o backend em modo *onedir* e o leitor junto ao app, evitando extração temporária do pacote Python a cada inicialização.
+
+O backend desktop usa `opencv-python-headless` e `pymupdf<2`: precisa processar imagens e renderizar PDFs, sem componentes de janela ou recursos opcionais de análise de layout com ONNX.
 
 Tauri reduz o peso do shell da interface; não reduz o custo do processamento OpenCV. O backend atual mantém as páginas renderizadas do lote em memória. Antes de distribuir para lotes grandes, a próxima etapa de desempenho deve medir o pico de memória e avaliar o processamento página a página.
 
@@ -126,6 +128,7 @@ Backend:
 
 ```powershell
 cd backend
+python -m pip install -r requirements-dev.txt
 python -m pytest
 ```
 
