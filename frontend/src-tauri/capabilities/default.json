@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-capability",
+  "description": "Permissões mínimas da janela do Scanner de Pontos",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "shell:allow-kill",
+    {
+      "identifier": "shell:allow-spawn",
+      "allow": [
+        {
+          "name": "binaries/scitus-backend",
+          "sidecar": true,
+          "args": ["--port", "8002"]
+        }
+      ]
+    }
+  ]
+}

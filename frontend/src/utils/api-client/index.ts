@@ -7,8 +7,9 @@ import type {
   Sheet,
   TemplateReference,
 } from '../../types'
+import { isTauri } from '@tauri-apps/api/core'
 
-const API = 'http://127.0.0.1:8000/api'
+const API = `http://127.0.0.1:${isTauri() ? 8002 : 8000}/api`
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const response = await fetch(`${API}${path}`, init)

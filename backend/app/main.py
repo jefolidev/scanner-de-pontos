@@ -25,7 +25,12 @@ with LAYOUT_PATH.open("r", encoding="utf-8") as handle:
 app = FastAPI(title="Scitus · revisão local de gabaritos", version="0.2.0", docs_url=None, redoc_url=None)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=[
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+        "http://tauri.localhost",
+        "tauri://localhost",
+    ],
     allow_credentials=False,
     allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
     allow_headers=["Content-Type"],
@@ -33,6 +38,11 @@ app.add_middleware(
 
 SESSIONS: dict[str, dict[str, Any]] = {}
 REGISTRATION_MARK_THRESHOLD = 65
+
+
+@app.get("/api/health")
+def health() -> dict[str, str]:
+    return {"status": "ok"}
 
 
 class DemoRequest(BaseModel):

@@ -3,6 +3,13 @@ from fastapi.testclient import TestClient
 from app.main import app, SESSIONS
 
 
+def test_local_health_endpoint_reports_ready():
+    response = TestClient(app).get("/api/health")
+
+    assert response.status_code == 200
+    assert response.json() == {"status": "ok"}
+
+
 def test_demo_session_can_correct_review_and_export():
     client = TestClient(app)
     response = client.post("/api/sessions/demo", json={"question_count": 90, "columns": 2, "blocks": 3})

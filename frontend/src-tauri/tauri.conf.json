@@ -1,0 +1,36 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Scanner de Pontos",
+  "version": "0.1.0",
+  "identifier": "br.scitus.scanner-de-pontos",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Scanner de Pontos",
+        "width": 1440,
+        "height": 900,
+        "minWidth": 1024,
+        "minHeight": 700
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://127.0.0.1:8002 http://localhost:8002 ws://127.0.0.1:5173; img-src 'self' asset: data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self' data:"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "externalBin": ["binaries/scitus-backend"],
+    "resources": {
+      "../../scanner_core/": "scanner_core/",
+      "../../backend/dist/scitus-backend/_internal/": "_internal/"
+    }
+  }
+}
