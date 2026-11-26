@@ -30,12 +30,10 @@ $sidecarPath = Join-Path $binaryDir "scitus-backend-$targetTriple.exe"
     --specpath $workDir `
     --paths $backendDir `
     --collect-all cv2 `
-    --collect-all pymupdf `
     --collect-all uvicorn `
     --collect-all fastapi `
     --collect-all starlette `
-    --collect-all multipart `
-    --collect-all anyio `
+    --hidden-import multipart `
     (Join-Path $backendDir 'desktop_entry.py')
 
 if ($LASTEXITCODE -ne 0) {
