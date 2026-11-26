@@ -42,6 +42,31 @@ Abra o endereço mostrado pelo Vite, normalmente http://127.0.0.1:5173.
 
 A interface é uma SPA com rotas locais: `/modelo`, `/lote`, `/calibracao`, `/alinhamento`, `/revisao` e `/resumo`. A navegação entre etapas atualiza a URL sem recarregar a aplicação; Voltar/Avançar do navegador percorre o histórico enquanto a sessão temporária permanece em memória. Uma URL de etapa que exige sessão volta para `/modelo` se a sessão não existir.
 
+## Aplicativo desktop para Windows
+
+A branch `feature/desktop` adiciona um shell Tauri. Ele usa o WebView2 instalado no Windows em vez de embutir outra cópia do Chromium. O app inicia o backend local junto com a janela e o encerra ao fechar. As colegas não precisam abrir terminais nem instalar Python ou Node; o instalador inclui o backend e o leitor. Os modelos em branco continuam locais ao perfil de cada usuária.
+
+Para desenvolver ou gerar o instalador, a máquina de build precisa do Rust, do Microsoft C++ Build Tools, do Python 3.11+ e do Node.js 20+. Na raiz do repositório, prepare o empacotador Python:
+
+```powershell
+Set-Location .\backend
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements-desktop.txt
+```
+
+Depois, em outro terminal na raiz, instale as dependências e rode o app desktop:
+
+```powershell
+Set-Location .\frontend
+npm install
+npm run desktop:dev
+```
+
+Para gerar o instalador Windows, use `npm run desktop:build`. O script empacota o backend em modo *onedir* e o leitor junto ao app, evitando extração temporária do pacote Python a cada inicialização.
+
+Tauri reduz o peso do shell da interface; não reduz o custo do processamento OpenCV. O backend atual mantém as páginas renderizadas do lote em memória. Antes de distribuir para lotes grandes, a próxima etapa de desempenho deve medir o pico de memória e avaliar o processamento página a página.
+
 ## Fluxo
 
 1. Escolha um modelo salvo ou cadastre uma referência em branco com nome e matrícula de 5 ou 7 dígitos.
